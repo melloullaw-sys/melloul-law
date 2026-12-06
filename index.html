@@ -9,438 +9,604 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Assistant:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#4A1621;
-  --ink-soft:#5E1E2C;
-  --paper:#FBF7F1;
-  --paper-deep:#F5EDE3;
-  --brass:#B08A3E;
-  --brass-soft:#C9A24B;
-  --line:#E8DFD1;
-  --gray:#6B5A5F;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Assistant',sans-serif;
-  background:var(--paper);
-  color:var(--ink);
-  line-height:1.7;
-  font-size:17px;
-}
-.serif{font-family:'Frank Ruhl Libre',serif}
-.container{max-width:1080px;margin:0 auto;padding:0 24px}
-
-/* ---- Header ---- */
-header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(252,251,247,.92);
-  backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line);
-}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:1.35rem;letter-spacing:.02em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
-.emb{width:34px;height:34px;border:2px solid var(--brass);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.15rem;color:var(--ink-soft);flex:none;position:relative}
-.emb::after{content:'';position:absolute;inset:2px;border:1px solid rgba(176,138,62,.45);border-radius:50%}
-.logo span{color:var(--brass);font-weight:400}
-.nav-links{display:flex;gap:28px;list-style:none}
-.nav-links a{color:var(--ink-soft);text-decoration:none;font-weight:500;font-size:.95rem;transition:color .2s}
-.nav-links a:hover,.nav-links a:focus-visible{color:var(--brass)}
-.nav-cta{background:var(--ink);color:var(--paper)!important;padding:8px 20px;border-radius:2px;font-weight:600}
-.nav-cta:hover{background:var(--brass)!important;color:#fff!important}
-@media(max-width:760px){.nav-links{display:none}.nav-cta-mobile{display:inline-block;background:var(--ink);color:var(--paper);padding:7px 16px;border-radius:2px;text-decoration:none;font-weight:600;font-size:.9rem}}
-@media(min-width:761px){.nav-cta-mobile{display:none}}
-
-/* ---- Hero ---- */
-.hero{padding:96px 0 80px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-.hero-kicker{
-  display:inline-block;color:var(--brass);font-weight:600;letter-spacing:.14em;
-  font-size:.82rem;margin-bottom:22px;border:1px solid var(--brass-soft);
-  padding:5px 14px;border-radius:2px;
-}
-.hero h1{
-  font-family:'Frank Ruhl Libre',serif;font-weight:900;
-  font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.15;max-width:17ch;
-}
-.hero h1 em{font-style:normal;color:var(--brass)}
-.hero p.lead{margin-top:26px;font-size:1.18rem;color:var(--gray);max-width:56ch;font-weight:400}
-.hero-actions{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 30px;border-radius:2px;text-decoration:none;font-weight:600;font-size:1rem;transition:all .2s}
-.btn-primary{background:var(--ink);color:var(--paper)}
-.btn-primary:hover{background:var(--brass);color:#fff}
-.btn-ghost{border:1px solid var(--ink);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--brass);color:var(--brass)}
-.hero-mark{
-  position:absolute;left:-40px;top:30px;
-  font-family:'Frank Ruhl Libre',serif;font-weight:900;
-  font-size:26rem;line-height:1;color:var(--paper-deep);
-  z-index:-1;user-select:none;pointer-events:none;
-}
-.hero-stats{margin-top:56px;display:flex;gap:0;flex-wrap:wrap;border-top:1px solid var(--line)}
-.hero-stat{padding:20px 36px 0 36px;border-left:1px solid var(--line)}
-.hero-stat:first-child{padding-right:0}
-.hero-stat:last-child{border-left:none}
-.hero-stat b{font-family:'Frank Ruhl Libre',serif;font-size:1.7rem;font-weight:700;display:block;color:var(--ink)}
-.hero-stat span{font-size:.9rem;color:var(--gray)}
-@media(max-width:640px){.hero{padding:60px 0 52px}.hero-stat{padding:16px 20px 0 20px}.hero-stat:first-child{padding-right:0}}
-
-/* ---- Sections ---- */
-section{padding:84px 0}
-.sec-label{color:var(--brass);font-weight:600;letter-spacing:.14em;font-size:.8rem;margin-bottom:14px}
-h2.sec-title{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:clamp(1.7rem,3.5vw,2.4rem);line-height:1.25;margin-bottom:22px}
-
-/* ---- About ---- */
-.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start}
-.about-text p{margin-bottom:18px;color:var(--ink-soft)}
-.about-quote{
-  background:var(--ink);color:var(--paper);padding:36px 32px;border-radius:2px;position:relative;
-}
-.about-quote::before{content:'§';position:absolute;top:14px;left:22px;font-family:'Frank Ruhl Libre',serif;font-size:3rem;color:var(--brass);opacity:.55;line-height:1}
-.about-quote p{font-family:'Frank Ruhl Libre',serif;font-size:1.25rem;line-height:1.6;font-weight:400}
-.about-quote small{display:block;margin-top:18px;color:var(--brass-soft);font-size:.9rem;letter-spacing:.05em}
-@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
-
-/* ---- Practice areas: legal clauses ---- */
-.areas{background:var(--paper-deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.clause-list{margin-top:14px}
-.clause{
-  display:grid;grid-template-columns:110px 1fr;gap:28px;
-  padding:34px 0;border-bottom:1px solid var(--line);align-items:start;
-}
-.clause:last-child{border-bottom:none}
-.clause-num{
-  font-family:'Frank Ruhl Libre',serif;color:var(--brass);
-  font-size:1.05rem;font-weight:500;letter-spacing:.03em;padding-top:4px;white-space:nowrap;
-}
-.clause h3{font-family:'Frank Ruhl Libre',serif;font-size:1.45rem;font-weight:700;margin-bottom:8px}
-.clause p{color:var(--gray);max-width:64ch}
-@media(max-width:640px){.clause{grid-template-columns:1fr;gap:6px;padding:26px 0}}
-
-/* ---- Team ---- */
-.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:16px}
-.member{
-  border:1px solid var(--line);border-radius:2px;padding:30px 26px;background:#fff;
-  transition:border-color .25s, transform .25s;
-}
-.member:hover{border-color:var(--brass-soft);transform:translateY(-3px)}
-.member .initial{
-  width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--paper);
-  font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:1.3rem;
-  display:flex;align-items:center;justify-content:center;margin-bottom:18px;
-}
-.member h3{font-family:'Frank Ruhl Libre',serif;font-size:1.2rem;font-weight:700}
-.member .role{color:var(--brass);font-size:.88rem;font-weight:600;letter-spacing:.04em;margin:4px 0 10px}
-.member p{font-size:.95rem;color:var(--gray)}
-
-/* ---- Why us ---- */
-.why{background:var(--ink);color:var(--paper)}
-.why .sec-label{color:var(--brass-soft)}
-.why h2.sec-title{color:var(--paper)}
-.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:36px;margin-top:36px}
-.why-item h3{font-family:'Frank Ruhl Libre',serif;font-size:1.15rem;color:var(--brass-soft);margin-bottom:8px;font-weight:700}
-.why-item p{color:#B9C2CD;font-size:.98rem}
-.why-item .rule{width:34px;height:2px;background:var(--brass);margin-bottom:16px}
-
-/* ---- Contact ---- */
-.contact-box{
-  border:1px solid var(--line);border-radius:2px;background:#fff;
-  padding:52px 44px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;
-}
-.contact-box h2{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:12px}
-.contact-box p{color:var(--gray)}
-.contact-methods{display:flex;flex-direction:column;gap:16px}
-.method{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:15px 20px;border-radius:2px;transition:border-color .2s}
-.method:hover{border-color:var(--brass)}
-.method .m-icon{color:var(--brass);font-size:1.2rem}
-.method b{font-size:1rem}
-.method small{display:block;color:var(--gray);font-size:.85rem}
-@media(max-width:820px){.contact-box{grid-template-columns:1fr;padding:36px 26px}}
-
-/* ---- Lead form ---- */
-.lead-form{margin-top:26px;display:flex;flex-direction:column;gap:14px}
-.ff-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.ff{display:flex;flex-direction:column;gap:6px}
-.ff span{font-size:.85rem;font-weight:600;color:var(--ink-soft)}
-.ff input,.ff select,.ff textarea{
-  font-family:'Assistant',sans-serif;font-size:1rem;color:var(--ink);
-  border:1px solid var(--line);border-radius:2px;padding:11px 14px;background:#fff;width:100%;
-  transition:border-color .2s;
-}
-.ff input:focus,.ff select:focus,.ff textarea:focus{outline:none;border-color:var(--brass)}
-.ff input.invalid,.ff select.invalid{border-color:#B4432F}
-.ff-submit{border:none;cursor:pointer;margin-top:4px;width:100%}
-.ff-err{color:#B4432F;font-size:.88rem}
-.ff-ok{color:#2E7D4F;font-weight:600;font-size:1.05rem;padding:18px 0}
-@media(max-width:520px){.ff-row{grid-template-columns:1fr}}
-
-/* ---- Footer ---- */
-footer{border-top:1px solid var(--line);padding:34px 0;background:var(--paper-deep)}
-.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;color:var(--gray);font-size:.9rem}
-.foot .logo{font-size:1.05rem}
-.disclaimer{font-size:.8rem;color:#8A93A0;margin-top:10px;max-width:70ch}
-
-/* ---- Reveal ---- */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transform:none;transition:none}
-  html{scroll-behavior:auto}
-}
-a:focus-visible,button:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+/* VOICE: boutique law firm, calm and exact, with four moments of motion
+   IDEA: the legal file behind every asset: the plan under the building, the gate you walk through
+   PICTURE: live particle § in brass rings; building whose blueprint shows under your finger
+   COLOUR and TYPE: wine #4A1621, paper, brass; Frank Ruhl Libre + Assistant
+   LAYOUT: hero 3D, touchable surface, spatial practice areas, scroll-driven gate, team, contact */
+@property --r{syntax:'<length>';inherits:true;initial-value:120px}
+:root{color-scheme:light dark;
+  --wine:#4A1621;--wine-d:#1e0a0f;--brass:#B08A3E;--brass-s:#C9A24B;
+  --paper:light-dark(#FBF7F1,#170b0e);--paper-d:light-dark(#F3EBE0,#21121a);
+  --ink:light-dark(#4A1621,#F3E9DF);--ink-s:light-dark(#5E1E2C,#e6d6cc);
+  --gray:light-dark(#6B5A5F,#bfaeb2);--line:light-dark(#E6DBCB,#3a2329);--card:light-dark(#fff,#24131a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:17px/1.7 'Assistant',sans-serif;background:var(--paper);color:var(--ink);overflow-x:clip}
+.serif,h1,h2,h3{font-family:'Frank Ruhl Libre',serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+.lbl{color:var(--brass);font-weight:600;font-size:.88rem;margin-bottom:10px}
+h2.t{font-weight:700;font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1.15;text-wrap:balance;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 28px;border-radius:999px;text-decoration:none;font-weight:600;font-size:1rem;border:0;cursor:pointer;font-family:inherit;transition:background .2s,color .2s,transform .2s}
+.btn:active{transform:scale(.97)}
+.b-pr{background:var(--brass);color:#1e0a0f}.b-pr:hover{background:#d4b067}
+.b-gh{border:1px solid currentColor;color:inherit;background:none}.b-gh:hover{color:var(--brass-s)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="container nav">
+<style>
+header{position:fixed;inset:0 0 auto;z-index:60;transition:background .3s,border-color .3s;border-bottom:1px solid transparent;color:#F3E9DF}
+header.solid{background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line);color:var(--ink)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:1.3rem;color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.logo span{color:var(--brass);font-weight:400}
+.emb{width:34px;height:34px;border:2px solid var(--brass);border-radius:50%;display:inline-grid;place-items:center;font:600 1.15rem 'Cormorant Garamond',serif;color:inherit;flex:none}
+.nl{display:flex;gap:26px;list-style:none;align-items:center}
+.nl a{color:inherit;text-decoration:none;font-weight:500;font-size:.96rem;opacity:.85}.nl a:hover{opacity:1;color:var(--brass)}
+.nl .cta{opacity:1;background:var(--brass);color:#1e0a0f;padding:8px 20px;border-radius:999px;font-weight:600}
+.mcta{display:none;background:var(--brass);color:#1e0a0f;padding:8px 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem}
+@media(max-width:820px){.nl{display:none}.mcta{display:inline-block}}
+</style>
+<header id="hdr">
+  <div class="wrap nav">
     <a class="logo" href="#top"><span class="emb">M</span>מלול <span>ושות'</span></a>
-    <ul class="nav-links">
+    <ul class="nl">
       <li><a href="#about">אודות</a></li>
       <li><a href="#areas">תחומי עיסוק</a></li>
+      <li><a href="#why">למה אנחנו</a></li>
       <li><a href="#team">הצוות</a></li>
-      <li><a href="#contact" class="nav-cta">צרו קשר</a></li>
+      <li><a href="#contact" class="cta">צרו קשר</a></li>
     </ul>
-    <a href="#contact" class="nav-cta-mobile">צרו קשר</a>
+    <a href="#contact" class="mcta">צרו קשר</a>
   </div>
 </header>
 
 <main id="top">
 
-  <!-- HERO -->
-  <div class="hero">
-    <div class="container" style="position:relative">
-      <div class="hero-mark serif" aria-hidden="true">§</div>
-      <span class="hero-kicker">משרד עורכי דין · מעל עשור של ניסיון</span>
+<!-- 1. LIVE 3D HERO -->
+<style>
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:100px 0 56px;color:#F3E9DF;
+  background:radial-gradient(120% 90% at 30% 40%,#5a1c29 0%,#2a0e15 55%,#14070a 100%)}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(201,162,75,.16) 1px,transparent 1.2px);background-size:26px 26px;mask-image:linear-gradient(#000,transparent 92%);-webkit-mask-image:linear-gradient(#000,transparent 92%);pointer-events:none}
+.h-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;position:relative}
+.hero h1{font-weight:900;font-size:clamp(2.5rem,5.6vw,4.4rem);line-height:1.08;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--brass-s)}
+.hero .lead{margin-top:22px;font-size:1.15rem;color:#d9c7c2;max-width:52ch}
+.h-act{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+.h-stats{margin-top:46px;display:flex;flex-wrap:wrap;gap:34px;border-top:1px solid rgba(201,162,75,.25);padding-top:20px}
+.h-stats b{font:700 1.7rem 'Frank Ruhl Libre',serif;display:block;color:#fff}
+.h-stats span{font-size:.9rem;color:#c4b0ab}
+.stage{position:relative;aspect-ratio:1/1.02;max-height:76svh;width:100%;cursor:grab;touch-action:pan-y}
+.stage:active{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.chips{position:absolute;bottom:4px;inset-inline:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chips button{font:600 .88rem 'Assistant',sans-serif;color:#e8d8cf;background:rgba(255,255,255,.06);border:1px solid rgba(201,162,75,.35);border-radius:999px;min-height:38px;padding:0 16px;cursor:pointer;backdrop-filter:blur(6px)}
+.chips button[aria-pressed=true]{background:#F3E9DF;color:#2a0e15;border-color:#F3E9DF}
+.hint{position:absolute;top:6px;inset-inline-end:0;font-size:.8rem;color:#a8928d}
+@media(max-width:860px){.h-grid{grid-template-columns:1fr;gap:10px}.stage{max-height:none;aspect-ratio:1/1;max-width:520px;margin:0 auto}.hero{padding-top:92px}}
+</style>
+<div class="hero">
+  <div class="wrap h-grid">
+    <div>
+      <div class="lbl">משרד עורכי דין · מעל עשור של ניסיון</div>
       <h1>ליווי משפטי מדויק, <em>אישי</em> וממוקד תוצאה</h1>
-      <p class="lead">מלול ושות' מלווה יחידים, משפחות ועסקים בצמתים המשפטיים המשמעותיים של החיים — מעסקת הנדל"ן הראשונה, דרך הגנה על קניין רוחני וחוזים מסחריים, ועד יחסי עבודה והסדרת ירושה. ניסיון של יותר מעשור, יחס של משרד בוטיק.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#contact">קביעת שיחת ייעוץ</a>
-        <a class="btn btn-ghost" href="#areas">תחומי העיסוק שלנו</a>
+      <p class="lead">מלול ושות' מלווה יחידים, משפחות ועסקים בצמתים המשפטיים המשמעותיים: מעסקת הנדל"ן הראשונה, דרך הגנה על קניין רוחני וחוזים מסחריים, ועד יחסי עבודה והסדרת ירושה. ניסיון של יותר מעשור, יחס של משרד בוטיק.</p>
+      <div class="h-act">
+        <a class="btn b-pr" href="#contact">קביעת שיחת ייעוץ</a>
+        <a class="btn b-gh" href="#areas">תחומי העיסוק שלנו</a>
       </div>
-      <div class="hero-stats">
-        <div class="hero-stat"><b>10+</b><span>שנות ניסיון</span></div>
-        <div class="hero-stat"><b>5</b><span>תחומי התמחות</span></div>
-        <div class="hero-stat"><b>4</b><span>עורכי דין</span></div>
+      <div class="h-stats">
+        <div><b><bdi dir="ltr">10+</bdi></b><span>שנות ניסיון</span></div>
+        <div><b>5</b><span>תחומי התמחות</span></div>
+        <div><b>4</b><span>עורכי דין</span></div>
+      </div>
+    </div>
+    <div class="stage" id="stage" aria-label="סמל המשרד בתלת־ממד, אפשר לסובב בגרירה">
+      <canvas id="orb"></canvas>
+      <span class="hint">גררו לסיבוב</span>
+      <div class="chips" id="chips">
+        <button aria-pressed="true" data-s="0">§ המשרד</button>
+        <button aria-pressed="false" data-s="1">נדל"ן</button>
+        <button aria-pressed="false" data-s="2">ליטיגציה</button>
+        <button aria-pressed="false" data-s="3">מלול</button>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="container about-grid">
-      <div class="about-text reveal">
-        <div class="sec-label">אודות המשרד</div>
-        <h2 class="sec-title">משרד בוטיק עם ראייה רחבה</h2>
-        <p>מלול ושות' הוא משרד עורכי דין הפועל מעל עשור ומעניק ללקוחותיו ליווי משפטי מקיף בחמישה תחומי ליבה: נדל"ן ומקרקעין, קניין רוחני, דיני חוזים, דיני עבודה ודיני ירושה ועיזבונות.</p>
-        <p>הייחוד של המשרד טמון בשילוב שבין מקצועיות בלתי מתפשרת לבין יחס אישי וזמינות מלאה. אצלנו כל תיק מנוהל על ידי עורך דין שותף — לא מועבר הלאה, לא נעלם במגירה. אנחנו מאמינים שייעוץ משפטי טוב מתחיל בהקשבה, ממשיך באסטרטגיה ברורה, ומסתיים בתוצאה שאפשר למדוד.</p>
-        <p>לקוחות המשרד — אנשים פרטיים, יזמים, חברות וארגונים — נהנים מגישה עסקית ופרקטית: אנחנו לא רק אומרים מה החוק קובע, אלא בונים יחד אתכם את הדרך הבטוחה והחכמה ביותר להשיג את המטרה.</p>
-      </div>
-      <aside class="about-quote reveal">
-        <p>"תיק משפטי הוא לא רק מסמכים — הוא אנשים, נכסים ועתיד. כך אנחנו מתייחסים לכל לקוח."</p>
-        <small>— רון מלול, מייסד המשרד</small>
-      </aside>
+<!-- ABOUT -->
+<style>
+#about{padding:clamp(64px,8vw,110px) 0}
+.ab{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start}
+.ab p{margin-bottom:16px;color:var(--ink-s);max-width:64ch}
+.q{background:var(--wine);color:#F7EFE6;padding:38px 34px;border-radius:22px;position:relative;box-shadow:0 30px 60px -30px rgba(74,22,33,.55)}
+.q::before{content:'§';position:absolute;top:10px;left:24px;font:3rem 'Frank Ruhl Libre',serif;color:var(--brass);opacity:.5}
+.q p{font:400 1.25rem/1.6 'Frank Ruhl Libre',serif}
+.q small{display:block;margin-top:16px;color:var(--brass-s)}
+@media(max-width:820px){.ab{grid-template-columns:1fr;gap:28px}}
+</style>
+<section id="about">
+  <div class="wrap ab">
+    <div class="rv">
+      <div class="lbl">אודות המשרד</div>
+      <h2 class="t">משרד בוטיק עם ראייה רחבה</h2>
+      <p>מלול ושות' הוא משרד עורכי דין הפועל מעל עשור ומעניק ללקוחותיו ליווי משפטי מקיף בחמישה תחומי ליבה: נדל"ן ומקרקעין, קניין רוחני, דיני חוזים, דיני עבודה ודיני ירושה ועיזבונות.</p>
+      <p>הייחוד של המשרד הוא השילוב בין מקצועיות בלתי מתפשרת לבין יחס אישי וזמינות מלאה. אצלנו כל תיק מנוהל על ידי עורך דין שותף, לא מועבר הלאה ולא נעלם במגירה. ייעוץ משפטי טוב מתחיל בהקשבה, ממשיך באסטרטגיה ברורה, ומסתיים בתוצאה שאפשר למדוד.</p>
+      <p>לקוחות המשרד, אנשים פרטיים, יזמים, חברות וארגונים, מקבלים גישה עסקית ופרקטית: אנחנו לא רק אומרים מה החוק קובע, אלא בונים יחד אתכם את הדרך הבטוחה והחכמה ביותר להגיע למטרה.</p>
     </div>
-  </section>
+    <aside class="q rv">
+      <p>"תיק משפטי הוא לא רק מסמכים. הוא אנשים, נכסים ועתיד. כך אנחנו מתייחסים לכל לקוח."</p>
+      <small>רון מלול, מייסד המשרד</small>
+    </aside>
+  </div>
+</section>
 
-  <!-- PRACTICE AREAS -->
-  <section class="areas" id="areas">
-    <div class="container">
-      <div class="sec-label">תחומי עיסוק</div>
-      <h2 class="sec-title">חמישה תחומי ליבה, מומחיות אחת: אתם</h2>
-      <div class="clause-list">
-        <article class="clause reveal">
-          <div class="clause-num">סעיף א׳</div>
-          <div>
-            <h3>נדל"ן ומקרקעין</h3>
-            <p>ליווי עסקאות מכר ורכישה של דירות, בתים ונכסים מסחריים, התחדשות עירונית (פינוי־בינוי ותמ"א 38), הסכמי שיתוף, בדיקות נאותות, מיסוי מקרקעין ורישום זכויות — מהמשא ומתן ועד המפתח ביד.</p>
-          </div>
-        </article>
-        <article class="clause reveal">
-          <div class="clause-num">סעיף ב׳</div>
-          <div>
-            <h3>קניין רוחני</h3>
-            <p>הגנה על הנכסים הלא־מוחשיים שלכם: סימני מסחר, זכויות יוצרים, סודות מסחריים, הסכמי רישוי והעברת ידע. ליווי סטארטאפים, יוצרים ועסקים בבניית אסטרטגיית IP ובאכיפתה.</p>
-          </div>
-        </article>
-        <article class="clause reveal">
-          <div class="clause-num">סעיף ג׳</div>
-          <div>
-            <h3>דיני חוזים</h3>
-            <p>ניסוח, בדיקה ומשא ומתן על חוזים מסחריים ופרטיים: הסכמי מייסדים, הסכמי שירותים וספקים, הסכמי שכירות, שותפויות ועסקאות מורכבות — וכן ייצוג בסכסוכי חוזים והפרות.</p>
-          </div>
-        </article>
-        <article class="clause reveal">
-          <div class="clause-num">סעיף ד׳</div>
-          <div>
-            <h3>דיני עבודה</h3>
-            <p>ייצוג עובדים ומעסיקים: הסכמי העסקה, סיום יחסי עבודה ושימוע, זכויות סוציאליות, אי־תחרות וסודיות, וייצוג בבתי הדין לעבודה — עם דגש על פתרון מהיר וחכם של מחלוקות.</p>
-          </div>
-        </article>
-        <article class="clause reveal">
-          <div class="clause-num">סעיף ה׳</div>
-          <div>
-            <h3>דיני ירושה ועיזבונות</h3>
-            <p>עריכת צוואות והסכמי ממון, ייפוי כוח מתמשך, ניהול עיזבונות, בקשות לצווי ירושה וקיום צוואה, וייצוג בסכסוכי ירושה — ברגישות, בדיסקרטיות ובמקצועיות.</p>
-          </div>
-        </article>
-      </div>
+<!-- 2. TOUCHABLE SURFACE -->
+<style>
+.ts-sec{padding:0 0 clamp(64px,8vw,110px)}
+.ts-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.ts-head p{color:var(--gray);max-width:46ch}
+.ts{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:1000/560;box-shadow:0 40px 80px -40px rgba(30,10,15,.6);touch-action:pan-y;cursor:crosshair;--x:50%;--y:50%;--r:130px;transition:--r .9s cubic-bezier(.6,0,.2,1)}
+.ts svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ts-top{-webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 55%,#000 100%);mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 55%,#000 100%)}
+.ts.open{--r:1500px}
+.ts-tag{position:absolute;bottom:18px;inset-inline-start:22px;color:#fff;font:italic 400 clamp(1.3rem,3.4vw,2.6rem)/1.05 'Frank Ruhl Libre',serif;text-shadow:0 2px 18px rgba(0,0,0,.45);pointer-events:none;max-width:12ch}
+.ts-card{position:absolute;bottom:18px;inset-inline-end:18px;background:#fff;color:#2a0e15;border-radius:16px;padding:16px 18px;width:min(270px,42%);box-shadow:0 18px 40px -16px rgba(0,0,0,.5)}
+.ts-card small{display:block;color:var(--brass);font-weight:600;font-size:.78rem}
+.ts-card b{font:700 1.15rem/1.25 'Frank Ruhl Libre',serif;display:block;margin:2px 0 6px}
+.ts-card p{font-size:.88rem;line-height:1.5;color:#6B5A5F}
+.ts-btn{position:absolute;top:16px;inset-inline-end:16px;background:rgba(20,8,12,.72);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;min-height:40px;padding:0 16px;font:600 .88rem 'Assistant',sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+@media(max-width:700px){.ts-card p{display:none}.ts{aspect-ratio:1/1}.ts svg{width:auto;height:100%;inset-inline-start:auto;left:50%;transform:translateX(-50%)}.ts-card{inset-inline:14px;width:auto;bottom:14px}.ts-tag{bottom:auto;top:66px;font-size:1.6rem}}
+</style>
+<section class="ts-sec" aria-labelledby="ts-h">
+  <div class="wrap">
+    <div class="ts-head rv">
+      <div><div class="lbl">נדל"ן והתחדשות עירונית</div><h2 class="t" id="ts-h">מאחורי כל נכס יש תשתית משפטית</h2></div>
+      <p>העבירו את האצבע או העכבר על הבניין, ותראו את מה שאנחנו רואים: זכויות, היתרים והסכמים שמחזיקים אותו.</p>
     </div>
-  </section>
-
-  <!-- TEAM -->
-  <section id="team">
-    <div class="container">
-      <div class="sec-label">הצוות המשפטי</div>
-      <h2 class="sec-title">עורכי הדין של המשרד</h2>
-      <div class="team-grid">
-        <article class="member reveal">
-          <div class="initial">ר</div>
-          <h3>עו"ד רון מלול</h3>
-          <div class="role">מייסד המשרד</div>
-          <p>מייסד מלול ושות'. מוביל את תחומי הנדל"ן והחוזים, עם ניסיון של מעל עשור בליווי עסקאות מקרקעין, התחדשות עירונית ולקוחות עסקיים.</p>
-        </article>
-        <article class="member reveal">
-          <div class="initial">נ</div>
-          <h3>עו"ד נבו בן שטרית</h3>
-          <div class="role">שותף</div>
-          <p>מתמחה בקניין רוחני ובליווי משפטי של חברות טכנולוגיה, יזמים ויוצרים — מהרעיון ועד ההגנה עליו.</p>
-        </article>
-        <article class="member reveal">
-          <div class="initial">ז</div>
-          <h3>עו"ד זהר הר נוי</h3>
-          <div class="role">שותפה</div>
-          <p>מובילה את תחום דיני העבודה: ייצוג עובדים ומעסיקים, ליווי הליכי שימוע וייצוג בבתי הדין לעבודה.</p>
-        </article>
-        <article class="member reveal">
-          <div class="initial">א</div>
-          <h3>עו"ד אדם רבינוביץ'</h3>
-          <div class="role">שותף</div>
-          <p>מתמחה בדיני ירושה ועיזבונות: צוואות, ייפוי כוח מתמשך, ניהול עיזבונות וייצוג בסכסוכי ירושה.</p>
-        </article>
+    <div class="ts rv" id="ts">
+      <svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" id="ts-bp" aria-hidden="true"></svg>
+      <svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" id="ts-rn" class="ts-top" role="img" aria-label="בניין מגורים, ומתחתיו השרטוט המשפטי שלו"></svg>
+      <button class="ts-btn" id="ts-btn" type="button" aria-pressed="false">הצגת השרטוט</button>
+      <div class="ts-tag">מהשרטוט הראשון ועד המפתח.</div>
+      <div class="ts-card">
+        <small>פינוי־בינוי · תמ"א 38</small>
+        <b>ליווי בעלי דירות ויזמים</b>
+        <p>משא ומתן, בטוחות, היתרים ורישום זכויות, מהחתימה הראשונה ועד הטאבו.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- WHY US -->
-  <section class="why">
-    <div class="container">
-      <div class="sec-label">למה מלול ושות'</div>
-      <h2 class="sec-title">מה מקבלים אצלנו</h2>
-      <div class="why-grid">
-        <div class="why-item reveal"><div class="rule"></div><h3>שותף בכל תיק</h3><p>כל לקוח מלווה ישירות על ידי עורך דין שותף — לא מתמחה, לא "ניצור קשר בהמשך".</p></div>
-        <div class="why-item reveal"><div class="rule"></div><h3>שקיפות מלאה</h3><p>הצעת שכר טרחה ברורה מראש, עדכונים שוטפים, ואפס הפתעות בחשבון.</p></div>
-        <div class="why-item reveal"><div class="rule"></div><h3>חשיבה עסקית</h3><p>אנחנו מודדים הצלחה בתוצאה שלכם — לא באורך המכתבים. פתרון מהיר עדיף על התדיינות ארוכה.</p></div>
-        <div class="why-item reveal"><div class="rule"></div><h3>זמינות אמיתית</h3><p>מענה מהיר בטלפון, במייל ובוואטסאפ. כשמשהו דחוף לכם — הוא דחוף גם לנו.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="container">
-      <div class="contact-box reveal">
-        <div>
-          <div class="sec-label">צרו קשר</div>
-          <h2>שיחת ייעוץ ראשונה — בלי התחייבות</h2>
-          <p>מלאו את הפרטים ונחזור אליכם תוך יום עסקים עם הערכה ראשונית וכיוון פעולה. כל השדות נדרשים.</p>
-          <div class="lead-form">
-            <div class="ff-row">
-              <label class="ff"><span>שם פרטי *</span><input type="text" id="f-first" autocomplete="given-name" required></label>
-              <label class="ff"><span>שם משפחה *</span><input type="text" id="f-last" autocomplete="family-name" required></label>
-            </div>
-            <label class="ff"><span>סיבת הפנייה *</span>
-              <select id="f-reason" required>
-                <option value="" selected disabled>בחרו תחום…</option>
-                <option>נדל"ן ומקרקעין</option>
-                <option>קניין רוחני</option>
-                <option>דיני חוזים</option>
-                <option>דיני עבודה</option>
-                <option>דיני ירושה ועיזבונות</option>
-                <option>אחר</option>
-              </select>
-            </label>
-            <div class="ff-row">
-              <label class="ff"><span>טלפון נייד *</span><input type="tel" id="f-phone" inputmode="tel" autocomplete="tel" required></label>
-              <label class="ff"><span>דוא"ל *</span><input type="email" id="f-email" autocomplete="email" required></label>
-            </div>
-            <label class="ff"><span>פרטים נוספים (רשות)</span><textarea id="f-msg" rows="3"></textarea></label>
-            <button type="button" class="btn btn-primary ff-submit" onclick="sendLead()">שליחת פנייה</button>
-            <p class="ff-err" id="f-err" hidden>נא למלא את כל שדות החובה (שם פרטי, שם משפחה, סיבת פנייה, נייד ודוא"ל תקין).</p>
-          </div>
-        </div>
-        <div class="contact-methods">
-          <a class="method" href="mailto:melloullaw@gmail.com">
-            <span class="m-icon">✉</span>
-            <span><b>melloullaw@gmail.com</b><small>מענה תוך יום עסקים</small></span>
-          </a>
-          <a class="method" href="tel:+972587347777">
-            <span class="m-icon">☎</span>
-            <span><b>058-734-7777</b><small>טלפון המשרד</small></span>
-          </a>
-          <a class="method" href="https://wa.me/972587347777">
-            <span class="m-icon">✆</span>
-            <span><b>וואטסאפ</b><small>058-734-7777 — מענה מהיר</small></span>
-          </a>
+<!-- 3. SPATIAL BROWSING -->
+<style>
+.sp-sec{background:var(--paper-d);padding:clamp(64px,8vw,110px) 0;border-block:1px solid var(--line);overflow:hidden}
+.sp{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:30px;align-items:stretch;margin-top:26px}
+.sp-view{position:relative;border-radius:26px;background:linear-gradient(160deg,#5a1c29,#2a0e15);overflow:hidden;min-height:470px}
+.sp-view::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(201,162,75,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(201,162,75,.08) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.track{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:46px calc(50% - clamp(110px,15vw,150px)) 86px;height:100%;scrollbar-width:none;perspective:1000px;position:relative;z-index:1}
+.track::-webkit-scrollbar{display:none}
+.pc{flex:none;width:clamp(220px,30vw,300px);height:330px;scroll-snap-align:center;border-radius:20px;padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;
+  background:linear-gradient(170deg,#fbf6ef,#e9dccb);color:#2a0e15;box-shadow:0 30px 50px -24px rgba(0,0,0,.6);transform-style:preserve-3d;will-change:transform;border:0;text-align:start;font-family:inherit}
+.pc svg{width:74px;height:74px;stroke:var(--wine);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pc h3{font-size:1.5rem;font-weight:700;line-height:1.15}
+.pc p{font-size:.92rem;color:#6B5A5F;line-height:1.5;margin-top:6px}
+.sp-ctl{position:absolute;bottom:18px;inset-inline:22px;display:flex;align-items:center;gap:14px;z-index:2}
+.ticks{display:flex;gap:6px;flex:1}
+.ticks button{flex:1;height:44px;background:none;border:0;cursor:pointer;position:relative;color:#c9b3ad;font:600 .74rem 'Assistant',sans-serif;padding-top:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticks button::before{content:'';position:absolute;top:4px;inset-inline:0;height:2px;background:rgba(255,255,255,.22);border-radius:2px}
+.ticks button[aria-current=true]{color:#fff}.ticks button[aria-current=true]::before{background:var(--brass-s)}
+.arw{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font-size:1.2rem;cursor:pointer;flex:none}
+.side{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px 28px;display:flex;flex-direction:column}
+.side small{color:var(--brass);font-weight:600}
+.side h3{font-size:1.7rem;font-weight:700;line-height:1.15;margin:4px 0 12px}
+.side p{color:var(--gray);font-size:.98rem}
+.side ul{list-style:none;margin:16px 0 22px;display:grid;gap:8px}
+.side li{padding-inline-start:20px;position:relative;font-size:.95rem}
+.side li::before{content:'';position:absolute;inset-inline-start:0;top:.7em;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--brass)}
+.side .btn{margin-top:auto;background:var(--wine);color:#fff;align-self:flex-start}
+.side .btn:hover{background:var(--brass)}
+#side-body{transition:opacity .3s}
+@media(max-width:900px){.sp{grid-template-columns:1fr}.sp-view{min-height:440px}}
+@media(max-width:600px){.ticks button{font-size:0}.pc{height:300px}}
+</style>
+<section class="sp-sec" id="areas">
+  <div class="wrap">
+    <div class="lbl">תחומי עיסוק</div>
+    <h2 class="t">חמישה תחומי ליבה, מומחיות אחת: אתם</h2>
+    <div class="sp">
+      <div class="sp-view">
+        <div class="track" id="track" tabindex="0" aria-label="תחומי עיסוק, גללו הצידה"></div>
+        <div class="sp-ctl">
+          <button class="arw" id="prev" aria-label="התחום הקודם">→</button>
+          <div class="ticks" id="ticks"></div>
+          <button class="arw" id="next" aria-label="התחום הבא">←</button>
         </div>
       </div>
+      <aside class="side" aria-live="polite"><div id="side-body" style="display:flex;flex-direction:column;flex:1"></div></aside>
     </div>
-  </section>
+  </div>
+</section>
 
+<!-- 4. TRANSITION AS SCROLL -->
+<style>
+.tx{position:relative;height:440vh;background:#14070a;color:#F3E9DF}
+.tx-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid}
+.tx-pin>*{grid-area:1/1}
+.gate{width:100%;height:100%;transform-origin:50% 58%}
+.tx-in{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:90px max(5vw,18px) 150px;max-width:1300px;margin:0 auto;width:100%}
+.ch-k{color:var(--brass-s);font-weight:600;font-size:.88rem;margin-bottom:10px}
+.chs{position:relative;min-height:220px}
+.ch{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.ch.on{opacity:1;transform:none}
+.ch h3{font-weight:900;font-size:clamp(2.2rem,5vw,4rem);line-height:1.05}
+.ch p{margin-top:16px;color:#d6c4bf;font-size:1.08rem;max-width:40ch}
+.tx-bar{position:absolute;bottom:22px;inset-inline:0;z-index:3;display:flex;justify-content:center;padding:0 14px}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.06);border:1px solid rgba(201,162,75,.25);border-radius:999px;padding:4px;backdrop-filter:blur(8px);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs button{border:0;background:none;color:#c9b3ad;font:600 .88rem 'Assistant',sans-serif;min-height:40px;padding:0 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-current=true]{background:#F3E9DF;color:#2a0e15}
+.tx-stats{display:flex;gap:30px;justify-content:flex-end;align-self:end;padding-bottom:10px}
+.tx-stats b{font:700 2rem 'Frank Ruhl Libre',serif;display:block;color:#fff}
+.tx-stats span{font-size:.85rem;color:#b8a39e}
+.prog{position:absolute;top:0;inset-inline-start:0;height:2px;background:var(--brass-s);z-index:4;width:0}
+@media(max-width:820px){.tx-in{grid-template-columns:1fr;align-content:end;gap:18px;padding-bottom:110px}.tx-stats{display:none}.tx-stats b{font-size:1.5rem}.chs{min-height:200px}}
+</style>
+<section class="tx" id="why">
+  <div class="tx-pin">
+    <div class="prog" id="prog"></div>
+    <svg class="gate" id="gate" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#f6d18c"/><stop offset=".45" stop-color="#c9a24b" stop-opacity=".55"/><stop offset="1" stop-color="#c9a24b" stop-opacity="0"/></radialGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1520"/><stop offset="1" stop-color="#1b090d"/></linearGradient>
+        <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5e1e2c"/><stop offset="1" stop-color="#3a1119"/></linearGradient>
+        <clipPath id="arch"><path d="M480 760V420a120 120 0 0 1 240 0V760Z"/></clipPath>
+      </defs>
+      <rect width="1200" height="800" fill="#14070a"/>
+      <g id="dust"></g>
+      <path d="M0 800V250L260 200V120h90v70L600 140l250 50v-70h90v80l260 50V800Z" fill="url(#wall)"/>
+      <g fill="none" stroke="#C9A24B" stroke-opacity=".18">
+        <path d="M0 330H1200M0 410H1200M0 490H1200M0 570H1200M0 650H1200M0 730H1200"/>
+      </g>
+      <rect x="260" y="120" width="90" height="680" fill="#2c0f17"/><rect x="850" y="120" width="90" height="680" fill="#2c0f17"/>
+      <path d="M262 120h86M852 120h86" stroke="#C9A24B" stroke-width="3"/>
+      <rect x="380" y="290" width="440" height="510" fill="#1e0a0f"/>
+      <path d="M470 760V420a130 130 0 0 1 260 0V760" fill="none" stroke="#C9A24B" stroke-width="3"/>
+      <g clip-path="url(#arch)">
+        <rect x="480" y="290" width="240" height="470" fill="#0e0507"/>
+        <ellipse id="light" cx="600" cy="560" rx="260" ry="260" fill="url(#glow)" opacity="0"/>
+        <path d="M600 760 L520 560 L680 560Z" fill="#f6d18c" opacity=".0" id="beam"/>
+        <g id="L" style="transform-origin:480px 0"><rect x="480" y="290" width="120" height="470" fill="url(#leaf)"/><path d="M498 330v410M520 330v410M542 330v410M564 330v410M586 330v410" stroke="#2a0b12" stroke-width="3"/><circle cx="588" cy="580" r="6" fill="#C9A24B"/></g>
+        <g id="R" style="transform-origin:720px 0"><rect x="600" y="290" width="120" height="470" fill="url(#leaf)"/><path d="M614 330v410M636 330v410M658 330v410M680 330v410M702 330v410" stroke="#2a0b12" stroke-width="3"/><circle cx="612" cy="580" r="6" fill="#C9A24B"/></g>
+      </g>
+      <text x="600" y="240" text-anchor="middle" font-family="Frank Ruhl Libre,serif" font-size="74" fill="#C9A24B" opacity=".55">§</text>
+      <path d="M0 760H1200V800H0Z" fill="#0b0405"/>
+    </svg>
+    <div class="tx-in">
+      <div>
+        <div class="ch-k">למה מלול ושות'</div>
+        <div class="chs" id="chs"></div>
+      </div>
+      <div class="tx-stats">
+        <div><b><bdi dir="ltr">10+</bdi></b><span>שנות ניסיון</span></div>
+        <div><b>5</b><span>תחומי ליבה</span></div>
+        <div><b>יום</b><span>זמן מענה ראשוני</span></div>
+      </div>
+    </div>
+    <div class="tx-bar"><div class="tabs" id="tabs"></div></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<style>
+#team{padding:clamp(64px,8vw,110px) 0}
+.tm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:20px}
+.mb{border:1px solid var(--line);border-radius:22px;padding:28px 24px;background:var(--card);transition:transform .3s,box-shadow .3s,border-color .3s}
+.mb:hover{transform:translateY(-4px);border-color:var(--brass-s);box-shadow:0 24px 40px -26px rgba(74,22,33,.45)}
+.mb .in{width:54px;height:54px;border-radius:50%;background:var(--wine);color:#F7EFE6;font:700 1.3rem 'Frank Ruhl Libre',serif;display:grid;place-items:center;margin-bottom:16px;box-shadow:inset 0 0 0 3px #4A1621,inset 0 0 0 4px var(--brass)}
+.mb h3{font-size:1.2rem;font-weight:700}
+.mb .role{color:var(--brass);font-size:.88rem;font-weight:600;margin:2px 0 10px}
+.mb p{font-size:.95rem;color:var(--gray)}
+</style>
+<section id="team">
+  <div class="wrap">
+    <div class="lbl">הצוות המשפטי</div>
+    <h2 class="t">עורכי הדין של המשרד</h2>
+    <div class="tm">
+      <article class="mb rv"><div class="in">ר</div><h3>עו"ד רון מלול</h3><div class="role">מייסד המשרד</div><p>מייסד מלול ושות'. מוביל את תחומי הנדל"ן והחוזים, עם ניסיון של מעל עשור בליווי עסקאות מקרקעין, התחדשות עירונית ולקוחות עסקיים.</p></article>
+      <article class="mb rv"><div class="in">נ</div><h3>עו"ד נבו בן שטרית</h3><div class="role">שותף</div><p>מתמחה בקניין רוחני ובליווי משפטי של חברות טכנולוגיה, יזמים ויוצרים, מהרעיון ועד ההגנה עליו.</p></article>
+      <article class="mb rv"><div class="in">ז</div><h3>עו"ד זהר הר נוי</h3><div class="role">שותפה</div><p>מובילה את תחום דיני העבודה: ייצוג עובדים ומעסיקים, ליווי הליכי שימוע וייצוג בבתי הדין לעבודה.</p></article>
+      <article class="mb rv"><div class="in">א</div><h3>עו"ד אדם רבינוביץ'</h3><div class="role">שותף</div><p>מתמחה בדיני ירושה ועיזבונות: צוואות, ייפוי כוח מתמשך, ניהול עיזבונות וייצוג בסכסוכי ירושה.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<style>
+#contact{padding:0 0 clamp(64px,8vw,110px)}
+.cb{border-radius:28px;background:var(--card);border:1px solid var(--line);padding:clamp(28px,5vw,52px);display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
+.cb h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;line-height:1.2;margin-bottom:10px}
+.cb>div>p{color:var(--gray)}
+.lf{margin-top:24px;display:flex;flex-direction:column;gap:14px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ff{display:flex;flex-direction:column;gap:6px}
+.ff span{font-size:.88rem;font-weight:600;color:var(--ink-s)}
+.ff input,.ff select,.ff textarea{font:16px 'Assistant',sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);width:100%;min-height:46px}
+.ff input:focus,.ff select:focus,.ff textarea:focus{outline:none;border-color:var(--brass)}
+.ff .bad{border-color:#B4432F}
+.sub{width:100%;background:var(--wine);color:#fff}.sub:hover{background:var(--brass)}
+.err{color:#B4432F;font-size:.9rem}.ok{color:#2E7D4F;font-weight:600;font-size:1.05rem;padding:18px 0}
+.ms{display:flex;flex-direction:column;gap:12px}
+.m{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:16px 20px;border-radius:16px;transition:border-color .2s,transform .2s}
+.m:hover{border-color:var(--brass);transform:translateX(-3px)}
+.m i{font-style:normal;color:var(--brass);font-size:1.2rem;width:24px;text-align:center}
+.m small{display:block;color:var(--gray);font-size:.85rem}
+@media(max-width:860px){.cb{grid-template-columns:1fr}}
+@media(max-width:520px){.fr{grid-template-columns:1fr}}
+</style>
+<section id="contact">
+  <div class="wrap">
+    <div class="cb rv">
+      <div>
+        <div class="lbl">צרו קשר</div>
+        <h2>שיחת ייעוץ ראשונה, בלי התחייבות</h2>
+        <p>מלאו את הפרטים ונחזור אליכם תוך יום עסקים עם הערכה ראשונית וכיוון פעולה.</p>
+        <div class="lf" id="lf">
+          <div class="fr">
+            <label class="ff"><span>שם פרטי *</span><input type="text" id="f-first" autocomplete="given-name" required></label>
+            <label class="ff"><span>שם משפחה *</span><input type="text" id="f-last" autocomplete="family-name" required></label>
+          </div>
+          <label class="ff"><span>סיבת הפנייה *</span>
+            <select id="f-reason" required>
+              <option value="" selected disabled>בחרו תחום…</option>
+              <option>נדל"ן ומקרקעין</option><option>קניין רוחני</option><option>דיני חוזים</option><option>דיני עבודה</option><option>דיני ירושה ועיזבונות</option><option>אחר</option>
+            </select>
+          </label>
+          <div class="fr">
+            <label class="ff"><span>טלפון נייד *</span><input type="tel" id="f-phone" inputmode="tel" autocomplete="tel" required></label>
+            <label class="ff"><span>דוא"ל *</span><input type="email" id="f-email" autocomplete="email" required></label>
+          </div>
+          <label class="ff"><span>פרטים נוספים (רשות)</span><textarea id="f-msg" rows="3"></textarea></label>
+          <button type="button" class="btn sub" id="f-send">שליחת פנייה</button>
+          <p class="err" id="f-err" hidden>נא למלא את כל שדות החובה (שם פרטי, שם משפחה, סיבת פנייה, נייד ודוא"ל תקין).</p>
+        </div>
+      </div>
+      <div class="ms">
+        <a class="m" href="mailto:melloullaw@gmail.com"><i>✉</i><span><b>melloullaw@gmail.com</b><small>מענה תוך יום עסקים</small></span></a>
+        <a class="m" href="tel:+972587347777"><i>☎</i><span><b>058-734-7777</b><small>טלפון המשרד</small></span></a>
+        <a class="m" href="https://wa.me/972587347777"><i>✆</i><span><b>וואטסאפ</b><small>058-734-7777, מענה מהיר</small></span></a>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
+<style>
+footer{border-top:1px solid var(--line);padding:34px 0;background:var(--paper-d)}
+.ft{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;color:var(--gray);font-size:.9rem}
+.ft .logo{font-size:1.05rem;color:var(--ink)}
+.disc{font-size:.82rem;color:var(--gray);margin-top:10px;max-width:70ch;opacity:.85}
+</style>
 <footer>
-  <div class="container">
-    <div class="foot">
+  <div class="wrap">
+    <div class="ft">
       <a class="logo" href="#top"><span class="emb">M</span>מלול <span>ושות'</span></a>
-      <span>© 2026 מלול ושות' — משרד עורכי דין. כל הזכויות שמורות.</span>
+      <span>© 2026 מלול ושות', משרד עורכי דין. כל הזכויות שמורות.</span>
     </div>
-    <p class="disclaimer">האמור באתר זה אינו מהווה ייעוץ משפטי או תחליף לייעוץ משפטי פרטני, ואין להסתמך עליו ככזה.</p>
+    <p class="disc">האמור באתר זה אינו מהווה ייעוץ משפטי או תחליף לייעוץ משפטי פרטני, ואין להסתמך עליו ככזה.</p>
   </div>
 </footer>
 
 <script>
-function sendLead(){
-  const g=id=>document.getElementById(id);
-  const fields=[g('f-first'),g('f-last'),g('f-reason'),g('f-phone'),g('f-email')];
-  let ok=true;
-  fields.forEach(f=>{
-    const bad=!f.value||!f.value.trim();
-    f.classList.toggle('invalid',bad);
-    if(bad)ok=false;
-  });
-  const email=g('f-email');
-  if(email.value&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){email.classList.add('invalid');ok=false}
-  const phone=g('f-phone');
-  if(phone.value&&phone.value.replace(/\D/g,'').length<9){phone.classList.add('invalid');ok=false}
-  g('f-err').hidden=ok;
-  if(!ok)return;
-  const btn=document.querySelector('.ff-submit');
-  btn.disabled=true;btn.textContent='שולח…';
-  const payload={
-    'שם פרטי':g('f-first').value.trim(),
-    'שם משפחה':g('f-last').value.trim(),
-    'סיבת הפנייה':g('f-reason').value,
-    'טלפון נייד':g('f-phone').value.trim(),
-    'דוא"ל':g('f-email').value.trim(),
-    'פרטים נוספים':g('f-msg').value.trim()||'—',
-    _subject:'פנייה חדשה מהאתר — '+g('f-reason').value,
-    _template:'table'
-  };
-  fetch('https://formsubmit.co/ajax/melloullaw@gmail.com',{
-    method:'POST',
-    headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify(payload)
-  }).then(r=>{
-    if(!r.ok)throw new Error();
-    document.querySelector('.lead-form').innerHTML='<p class="ff-ok">✓ פנייתכם התקבלה. ניצור עמכם קשר תוך יום עסקים.</p>';
-  }).catch(()=>{
-    btn.disabled=false;btn.textContent='שליחת פנייה';
-    const body='שם פרטי: '+g('f-first').value.trim()+'\nשם משפחה: '+g('f-last').value.trim()+'\nסיבת הפנייה: '+g('f-reason').value+'\nטלפון נייד: '+g('f-phone').value.trim()+'\nדוא"ל: '+g('f-email').value.trim()+(g('f-msg').value.trim()?('\n\nפרטים נוספים:\n'+g('f-msg').value.trim()):'');
-    window.location.href='mailto:melloullaw@gmail.com?subject='+encodeURIComponent('פנייה חדשה מהאתר — '+g('f-reason').value)+'&body='+encodeURIComponent(body);
-  });
+{
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* header */
+const hdr=$('#hdr');
+const onH=()=>hdr.classList.toggle('solid',scrollY>innerHeight*.7&&!inDark());
+const inDark=()=>{const r=$('#why').getBoundingClientRect();return r.top<68&&r.bottom>68};
+addEventListener('scroll',onH,{passive:true});onH();
+
+/* reveal */
+const rvo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvo.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>rvo.observe(el));
+
+/* ---------- 1. Live 3D particle hero ---------- */
+const cv=$('#orb'),cx=cv.getContext('2d'),stage=$('#stage');
+let W=0,H=0;const N=matchMedia('(max-width:600px)').matches?1100:1700;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+function sample(draw){
+  const S=220,o=document.createElement('canvas');o.width=o.height=S;const g=o.getContext('2d');
+  g.fillStyle='#000';g.strokeStyle='#000';g.lineCap='round';g.lineJoin='round';draw(g,S);
+  const d=g.getImageData(0,0,S,S).data,pts=[];
+  for(let y=0;y<S;y+=2)for(let x=0;x<S;x+=2)if(d[(y*S+x)*4+3]>120)pts.push([x/(S/2)-1,y/(S/2)-1]);
+  const out=[];for(let i=0;i<N;i++){const p=pts[(Math.random()*pts.length)|0]||[0,0];out.push([p[0]+(Math.random()-.5)*.02,p[1]+(Math.random()-.5)*.02,(Math.random()-.5)*.38])}
+  return out;
 }
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+let shapes=[],cur=[],si=0,ay=0,ax=-.18,vy=.0045,drag=null,run=true,lastSwitch=0;
+function build(){
+  shapes=[
+    sample((g,S)=>{g.font='900 200px "Frank Ruhl Libre", serif';g.textAlign='center';g.textBaseline='middle';g.fillText('§',S/2,S/2+8)}),
+    sample(g=>{g.beginPath();g.moveTo(110,26);g.lineTo(192,96);g.lineTo(174,96);g.lineTo(174,190);g.lineTo(46,190);g.lineTo(46,96);g.lineTo(28,96);g.closePath();g.fill();
+      g.globalCompositeOperation='destination-out';g.fillRect(94,134,32,56);g.fillRect(64,112,24,24);g.fillRect(132,112,24,24)}),
+    sample(g=>{g.lineWidth=9;g.beginPath();g.moveTo(110,30);g.lineTo(110,180);g.moveTo(40,62);g.lineTo(180,62);g.moveTo(70,190);g.lineTo(150,190);
+      g.moveTo(52,62);g.lineTo(30,124);g.moveTo(52,62);g.lineTo(74,124);g.moveTo(168,62);g.lineTo(146,124);g.moveTo(168,62);g.lineTo(190,124);g.stroke();
+      g.beginPath();g.arc(52,124,24,0,Math.PI);g.fill();g.beginPath();g.arc(168,124,24,0,Math.PI);g.fill();g.beginPath();g.arc(110,30,10,0,7);g.fill()}),
+    sample((g,S)=>{g.lineWidth=8;g.beginPath();g.arc(S/2,S/2,92,0,7);g.stroke();g.font='600 150px "Cormorant Garamond", serif';g.textAlign='center';g.textBaseline='middle';g.fillText('M',S/2,S/2+6)})
+  ];
+  lastSwitch=performance.now();cur=shapes[0].map(p=>[p[0]*3*(Math.random()-.5),p[1]*3*(Math.random()-.5),p[2]*4]);
+}
+function setShape(i){si=i;lastSwitch=performance.now();document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==i))}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setShape(+b.dataset.s)});
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,ay,ax}});
+addEventListener('pointermove',e=>{if(!drag)return;ay=drag.ay-(e.clientX-drag.x)*.008;ax=Math.max(-.7,Math.min(.7,drag.ax+(e.clientY-drag.y)*.005))});
+addEventListener('pointerup',()=>drag=null);
+function ring(y,rx,ry,a){cx.save();cx.strokeStyle=`rgba(246,225,180,${a})`;cx.lineWidth=3;cx.shadowColor='rgba(246,209,140,.9)';cx.shadowBlur=18;cx.beginPath();cx.ellipse(W/2,y,rx,ry,0,0,Math.PI*2);cx.stroke();cx.restore()}
+function frame(t){
+  if(!W)size();
+  cx.clearRect(0,0,W,H);
+  const R=Math.min(W,H)*.34,cy=H*.47,f=3.2;
+  ring(cy+R*1.18,R*1.05,R*.2,.7);
+  if(!RM&&!drag)ay+=vy;
+  if(!RM&&t-lastSwitch>6500){setShape((si+1)%4)}
+  const tg=shapes[si],sy=Math.sin(ay),cy0=Math.cos(ay),sx=Math.sin(ax),cx0=Math.cos(ax);
+  for(let i=0;i<N;i++){
+    const c=cur[i],p=tg[i];
+    if(RM){c[0]=p[0];c[1]=p[1];c[2]=p[2]}else{c[0]+=(p[0]-c[0])*.06;c[1]+=(p[1]-c[1])*.06;c[2]+=(p[2]-c[2])*.06}
+    let x=c[0]*cy0-c[2]*sy,z=c[0]*sy+c[2]*cy0,y=c[1]*cx0-z*sx;z=c[1]*sx+z*cx0;
+    const k=f/(f+z),px=W/2+x*R*k,py=cy+y*R*k,a=Math.max(.15,Math.min(1,.75-z*.9));
+    cx.fillStyle=i%7?`rgba(236,222,206,${a})`:`rgba(212,176,103,${a})`;
+    const s=1.7*k;cx.fillRect(px,py,s,s);
+  }
+  ring(cy-R*1.18,R*.9,R*.16,.55);
+  if(run&&!RM)requestAnimationFrame(frame);
+}
+const ho=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;requestAnimationFrame(frame)}run=v});ho.observe(stage);
+new ResizeObserver(()=>{size();if(RM)frame(0)}).observe(cv);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{build();requestAnimationFrame(frame)});
+
+/* ---------- 2. Touchable surface ---------- */
+const floors=[{x:150,y:380,w:700,h:96},{x:120,y:286,w:640,h:94},{x:220,y:196,w:540,h:90}];
+function bld(bp){
+  const ink='#4A1621';let s='';
+  if(bp){
+    s+=`<defs><pattern id="gr" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#B08A3E" stroke-opacity=".22"/></pattern></defs><rect width="1000" height="560" fill="#FBF7F1"/><rect width="1000" height="560" fill="url(#gr)"/>`;
+    s+=`<path d="M40 476H960" stroke="${ink}" stroke-width="2"/>`;
+    for(let x=50;x<960;x+=18)s+=`<path d="M${x} 476l-12 12" stroke="${ink}" stroke-opacity=".4"/>`;
+  }else{
+    s+=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f2340"/><stop offset=".5" stop-color="#b86a55"/><stop offset="1" stop-color="#f1c48e"/></linearGradient><linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a2"/><stop offset="1" stop-color="#e49446"/></linearGradient><linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe7dc"/><stop offset="1" stop-color="#cdbfae"/></linearGradient></defs>`;
+    s+=`<rect width="1000" height="560" fill="url(#sky)"/><circle cx="880" cy="250" r="90" fill="#ffe0a3" opacity=".45"/><circle cx="880" cy="250" r="44" fill="#ffefc9" opacity=".8"/>`;
+    s+=`<path d="M0 420 Q120 360 240 410 T520 400 T800 390 T1000 410V560H0Z" fill="#3b2c3a" opacity=".55"/>`;
+  }
+  /* core */
+  s+=bp?`<rect x="760" y="196" width="72" height="280" fill="none" stroke="${ink}" stroke-width="1.6"/><path d="M760 196l72 280M832 196l-72 280" stroke="${ink}" stroke-opacity=".25"/>`
+       :`<rect x="760" y="196" width="72" height="280" fill="#7d6e66"/><rect x="760" y="196" width="10" height="280" fill="#a39389"/>`;
+  floors.forEach((f,fi)=>{
+    s+=bp?`<rect x="${f.x-12}" y="${f.y-8}" width="${f.w+24}" height="9" fill="none" stroke="${ink}" stroke-width="1.6"/><rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" fill="none" stroke="${ink}" stroke-width="1.4"/>`
+         :`<rect x="${f.x-12}" y="${f.y-8}" width="${f.w+24}" height="10" fill="#f6f1ea"/><rect x="${f.x}" y="${f.y+2}" width="${f.w}" height="${f.h-2}" fill="url(#wl)"/><rect x="${f.x}" y="${f.y+2}" width="${f.w}" height="8" fill="#000" opacity=".18"/>`;
+    const n=Math.floor((f.w-20)/78);
+    for(let i=0;i<n;i++){
+      const x=f.x+16+i*78,y=f.y+16,w=62,h=f.h-26,dark=(i+fi)%5===3;
+      s+=bp?`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${ink}" stroke-opacity=".7"/><path d="M${x+w/2} ${y}v${h}" stroke="${ink}" stroke-opacity=".35"/>`
+           :`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${dark?'#3a2d2b':'url(#win)'}"/><path d="M${x+w/2} ${y}v${h}" stroke="#4a3a33" stroke-width="2"/>${dark?'':`<rect x="${x}" y="${y}" width="${w}" height="${h*.3}" fill="#fff" opacity=".12"/>`}`;
+    }
+  });
+  if(bp){
+    const L=(x1,y1,x2,y2,t)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#B08A3E" stroke-width="1.6"/><circle cx="${x1}" cy="${y1}" r="5" fill="#B08A3E"/><text x="${x2}" y="${y2+(y2<y1?-8:22)}" text-anchor="middle" font-family="Assistant,sans-serif" font-weight="600" font-size="21" fill="${ink}" stroke="#FBF7F1" stroke-width="6" paint-order="stroke">${t}</text>`;
+    s+=L(490,200,490,140,'תוספת קומה · תמ"א 38');
+    s+=L(300,330,190,170,'היתר בנייה');
+    s+=L(800,300,900,150,'רישום בית משותף');
+    s+=L(520,470,520,515,'הסכם עם בעלי הדירות');
+    s+=L(170,430,80,515,'בטוחות לדיירים');
+    s+=`<path d="M70 196V476M62 196h16M62 476h16" stroke="${ink}" stroke-width="1.4"/><text x="58" y="340" font-family="Assistant,sans-serif" font-size="17" fill="${ink}" transform="rotate(-90 58 340)" text-anchor="middle">28.00</text>`;
+  }else{
+    s+=`<rect x="0" y="476" width="1000" height="84" fill="#26301f"/><path d="M0 476H1000" stroke="#4a5a3c" stroke-width="3"/>`;
+    [[70,430,46],[110,452,30],[910,440,40],[950,458,26],[880,470,20]].forEach(([x,y,r])=>s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#1f2a1a"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.55}" fill="#33422a" opacity=".7"/>`);
+    s+=`<path d="M400 476 L380 560 H620 L600 476Z" fill="#d9c8b0" opacity=".35"/>`;
+  }
+  return s;
+}
+$('#ts-bp').innerHTML=bld(1);$('#ts-rn').innerHTML=bld(0);
+const ts=$('#ts');let touched=false;
+function lens(px,py){ts.style.setProperty('--x',px+'px');ts.style.setProperty('--y',py+'px')}
+ts.addEventListener('pointermove',e=>{if(e.target.closest('button'))return;touched=true;const r=ts.getBoundingClientRect();lens(e.clientX-r.left,e.clientY-r.top)});
+ts.addEventListener('pointerleave',()=>touched=false);
+const tsb=$('#ts-btn');
+tsb.addEventListener('click',()=>{const o=ts.classList.toggle('open');tsb.setAttribute('aria-pressed',o);tsb.textContent=o?'חזרה לבניין':'הצגת השרטוט'});
+let tsOn=false;new IntersectionObserver(es=>{tsOn=es[0].isIntersecting;if(tsOn&&!RM)requestAnimationFrame(drift)}).observe(ts);
+function drift(t){if(!tsOn)return;if(!touched){const r=ts.getBoundingClientRect();lens(r.width*(.5+.3*Math.sin(t/2100)),r.height*(.45+.2*Math.sin(t/1300)))}requestAnimationFrame(drift)}
+if(RM){const r=ts.getBoundingClientRect();lens(r.width*.45,r.height*.45)}
+
+/* ---------- 3. Spatial browsing ---------- */
+const AREAS=[
+ {t:'נדל"ן ומקרקעין',s:'מהמשא ומתן ועד המפתח ביד',r:'נדל"ן ומקרקעין',d:'ליווי עסקאות מכר ורכישה של דירות, בתים ונכסים מסחריים, והתחדשות עירונית מכל צד של השולחן.',
+  l:['עסקאות מכר ורכישה','פינוי־בינוי ותמ"א 38','הסכמי שיתוף ובדיקות נאותות','מיסוי מקרקעין ורישום זכויות'],i:'<path d="M10 36 L40 12 L70 36"/><path d="M18 30V68H62V30"/><path d="M34 68V50h12v18"/>'},
+ {t:'קניין רוחני',s:'הגנה על מה שאי אפשר לגעת בו',r:'קניין רוחני',d:'הנכסים הלא־מוחשיים שלכם שווים לא פחות מהמוחשיים. אנחנו בונים סביבם אסטרטגיה ואוכפים אותה.',
+  l:['סימני מסחר וזכויות יוצרים','סודות מסחריים','הסכמי רישוי והעברת ידע','ליווי סטארטאפים ויוצרים'],i:'<circle cx="40" cy="40" r="28"/><path d="M50 30a14 14 0 1 0 0 20"/>'},
+ {t:'דיני חוזים',s:'ניסוח שמחזיק גם ביום רע',r:'דיני חוזים',d:'ניסוח, בדיקה ומשא ומתן על חוזים מסחריים ופרטיים, וייצוג כשמשהו בכל זאת משתבש.',
+  l:['הסכמי מייסדים ושותפויות','הסכמי שירותים וספקים','הסכמי שכירות','ייצוג בסכסוכי חוזים והפרות'],i:'<path d="M20 10h30l12 12v48H20Z"/><path d="M50 10v12h12M28 32h26M28 42h26M28 52h14"/><path d="M30 63c6-6 8 4 14-2s6 2 10 0"/>'},
+ {t:'דיני עבודה',s:'עובדים ומעסיקים, בלי דרמה מיותרת',r:'דיני עבודה',d:'ייצוג עובדים ומעסיקים, עם דגש על פתרון מהיר וחכם של מחלוקות לפני שהן מגיעות לבית הדין.',
+  l:['הסכמי העסקה','סיום יחסי עבודה ושימוע','זכויות סוציאליות','אי־תחרות וסודיות','ייצוג בבתי הדין לעבודה'],i:'<rect x="12" y="26" width="56" height="40" rx="4"/><path d="M30 26v-8h20v8M12 42h56M36 42v6h8v-6"/>'},
+ {t:'ירושה ועיזבונות',s:'ברגישות ובדיסקרטיות',r:'דיני ירושה ועיזבונות',d:'סידור הדברים מראש חוסך למשפחה מחלוקות מאוחר יותר. וכשמחלוקת כבר קיימת, אנחנו שם.',
+  l:['צוואות והסכמי ממון','ייפוי כוח מתמשך','צווי ירושה וקיום צוואה','ניהול עיזבונות וסכסוכי ירושה'],i:'<path d="M40 70V40"/><circle cx="40" cy="28" r="16"/><circle cx="22" cy="42" r="10"/><circle cx="58" cy="42" r="10"/><path d="M26 70h28"/>'}
+];
+const tr=$('#track'),tk=$('#ticks'),sb=$('#side-body');
+tr.innerHTML=AREAS.map((a,i)=>`<button class="pc" type="button" data-i="${i}"><svg viewBox="0 0 80 80">${a.i}</svg><div><h3>${a.t}</h3><p>${a.s}</p></div></button>`).join('');
+tk.innerHTML=AREAS.map((a,i)=>`<button type="button" data-i="${i}">${a.t}</button>`).join('');
+const cards=[...tr.children];let act=-1;
+function side(i){if(i===act)return;act=i;const a=AREAS[i];
+  sb.style.opacity=0;setTimeout(()=>{sb.innerHTML=`<small>בתחום הזה</small><h3>${a.t}</h3><p>${a.d}</p><ul>${a.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#contact" data-r="${a.r}">פנייה בנושא ${a.t}</a>`;sb.style.opacity=1},RM?0:180);
+  [...tk.children].forEach((b,j)=>b.setAttribute('aria-current',j===i));}
+function go(i,inst){i=(i+AREAS.length)%AREAS.length;const b=cards[i].getBoundingClientRect(),r=tr.getBoundingClientRect();tr.scrollBy({left:(b.left+b.width/2)-(r.left+r.width/2),behavior:(RM||inst)?'auto':'smooth'})}
+function spatial(){
+  const r=tr.getBoundingClientRect(),c=r.left+r.width/2;let best=0,bd=1e9;
+  cards.forEach((el,i)=>{const b=el.getBoundingClientRect(),d=(b.left+b.width/2-c)/b.width;
+    if(Math.abs(d)<bd){bd=Math.abs(d);best=i}
+    const ad=Math.min(Math.abs(d),2.5);
+    el.style.transform=`translateZ(${-ad*180}px) rotateY(${Math.max(-1,Math.min(1,d))*-22}deg) scale(${1-ad*.04})`;
+    el.style.opacity=1-ad*.28;el.style.filter=ad>.2?`blur(${Math.min(ad*1.6,4)}px)`:'none';el.style.zIndex=10-Math.round(ad*3)});
+  side(best);
+}
+tr.addEventListener('scroll',()=>requestAnimationFrame(spatial),{passive:true});
+tr.addEventListener('click',e=>{const b=e.target.closest('.pc');if(b)go(+b.dataset.i)});
+tk.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+$('#prev').onclick=()=>go(act-1);$('#next').onclick=()=>go(act+1);
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(act+1)}if(e.key==='ArrowRight'){e.preventDefault();go(act-1)}});
+sb.addEventListener('click',e=>{const a=e.target.closest('[data-r]');if(a){$('#f-reason').value=a.dataset.r}});
+new ResizeObserver(spatial).observe(tr);
+requestAnimationFrame(()=>{go(0,1);spatial()});
+
+/* ---------- 4. Transition as scroll ---------- */
+const CH=[
+ {k:'שותף בכל תיק',t:'שותף בכל תיק.',p:'כל לקוח מלווה ישירות על ידי עורך דין שותף. לא מתמחה, ולא "ניצור קשר בהמשך".'},
+ {k:'שקיפות',t:'שקיפות מלאה.',p:'הצעת שכר טרחה ברורה מראש, עדכונים שוטפים, ואפס הפתעות בחשבון.'},
+ {k:'חשיבה עסקית',t:'חשיבה עסקית.',p:'אנחנו מודדים הצלחה בתוצאה שלכם, לא באורך המכתבים. פתרון מהיר עדיף על התדיינות ארוכה.'},
+ {k:'זמינות',t:'זמינות אמיתית.',p:'מענה מהיר בטלפון, במייל ובוואטסאפ. כשמשהו דחוף לכם, הוא דחוף גם לנו.'}
+];
+$('#chs').innerHTML=CH.map((c,i)=>`<div class="ch" data-i="${i}"><h3>${c.t}</h3><p>${c.p}</p></div>`).join('');
+$('#tabs').innerHTML=CH.map((c,i)=>`<button type="button" data-i="${i}">${c.k}</button>`).join('');
+const tx=$('#why'),gate=$('#gate'),Lf=$('#L'),Rf=$('#R'),lt=$('#light'),bm=$('#beam'),pg=$('#prog'),chs=[...$('#chs').children],tbs=[...$('#tabs').children];
+const dust=$('#dust');let dh='';for(let i=0;i<60;i++){const x=(i*197)%1200,y=(i*331)%760;dh+=`<circle cx="${x}" cy="${y}" r="${1+(i%3)*.6}" fill="#C9A24B" opacity="${.15+(i%5)*.08}"/>`}dust.innerHTML=dh;
+let ci=-1;
+function txUpd(){
+  const r=tx.getBoundingClientRect(),span=r.height-innerHeight,p=Math.max(0,Math.min(1,-r.top/span));
+  const open=Math.min(1,p*1.25);
+  Lf.style.transform=`scaleX(${1-open*.92})`;Rf.style.transform=`scaleX(${1-open*.92})`;
+  lt.setAttribute('opacity',open);bm.setAttribute('opacity',open*.25);
+  gate.style.transform=`scale(${1+p*p*1.1}) translateY(${p*30}px)`;
+  dust.style.transform=`translateY(${-p*120}px)`;
+  pg.style.width=(p*100)+'%';
+  const i=Math.min(CH.length-1,Math.floor(p*CH.length*.999));
+  if(i!==ci){ci=i;chs.forEach((c,j)=>c.classList.toggle('on',j===i));tbs.forEach((b,j)=>b.setAttribute('aria-current',j===i))}
+  onH();
+}
+addEventListener('scroll',()=>requestAnimationFrame(txUpd),{passive:true});addEventListener('resize',txUpd);txUpd();
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,span=tx.offsetHeight-innerHeight;
+  scrollTo({top:tx.offsetTop+span*(i+.5)/CH.length,behavior:RM?'auto':'smooth'})});
+
+/* ---------- Lead form ---------- */
+const g=id=>document.getElementById(id);
+g('f-send').addEventListener('click',()=>{
+  const fields=[g('f-first'),g('f-last'),g('f-reason'),g('f-phone'),g('f-email')];let ok=true;
+  fields.forEach(f=>{const bad=!f.value||!f.value.trim();f.classList.toggle('bad',bad);if(bad)ok=false});
+  const em=g('f-email');if(em.value&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)){em.classList.add('bad');ok=false}
+  const ph=g('f-phone');if(ph.value&&ph.value.replace(/\D/g,'').length<9){ph.classList.add('bad');ok=false}
+  g('f-err').hidden=ok;if(!ok)return;
+  const btn=g('f-send');btn.disabled=true;btn.textContent='שולח…';
+  const v=id=>g(id).value.trim();
+  const payload={'שם פרטי':v('f-first'),'שם משפחה':v('f-last'),'סיבת הפנייה':g('f-reason').value,'טלפון נייד':v('f-phone'),'דוא"ל':v('f-email'),'פרטים נוספים':v('f-msg')||'—',_subject:'פנייה חדשה מהאתר — '+g('f-reason').value,_template:'table'};
+  fetch('https://formsubmit.co/ajax/melloullaw@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+  .then(r=>{if(!r.ok)throw 0;g('lf').innerHTML='<p class="ok">✓ פנייתכם התקבלה. ניצור עמכם קשר תוך יום עסקים.</p>'})
+  .catch(()=>{btn.disabled=false;btn.textContent='שליחת פנייה';
+    const body='שם פרטי: '+v('f-first')+'\nשם משפחה: '+v('f-last')+'\nסיבת הפנייה: '+g('f-reason').value+'\nטלפון נייד: '+v('f-phone')+'\nדוא"ל: '+v('f-email')+(v('f-msg')?'\n\nפרטים נוספים:\n'+v('f-msg'):'');
+    location.href='mailto:melloullaw@gmail.com?subject='+encodeURIComponent('פנייה חדשה מהאתר — '+g('f-reason').value)+'&body='+encodeURIComponent(body)});
+});
+}
 </script>
 </body>
 </html>
